@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+designs/
+*.blend1
+.DS_Store
+reports/html-build/__pycache__/
+.mcp.json
+bench-runs/
+# the research behind the project stays local (private): not part of the repo
+Davinci3D-research-report.html
+reports/
+research_notes/

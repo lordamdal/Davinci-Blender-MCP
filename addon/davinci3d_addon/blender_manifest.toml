@@ -1,0 +1,21 @@
+schema_version = "1.0.0"
+
+id = "davinci3d_addon"
+version = "0.1.0"
+name = "Davinci3D Bridge"
+tagline = "Precise, verified 3D design driven by AI agents over MCP"
+maintainer = "Davinci3D"
+type = "add-on"
+website = "https://github.com/"
+tags = ["Modeling", "Pipeline"]
+
+blender_version_min = "5.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+network = "Listens on 127.0.0.1 only, for the local Davinci3D MCP server"
+files = "Saves, exports and snapshots project files the agent works on"
+
+[build]
+paths_exclude_pattern = ["__pycache__/", "/.git/", "*.zip"]

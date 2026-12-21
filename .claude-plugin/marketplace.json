@@ -1,0 +1,16 @@
+{
+  "name": "davinci3d",
+  "description": "Davinci3D: precise, parametric 3D design in Blender from Claude Code",
+  "owner": {
+    "name": "lordamdal"
+  },
+  "plugins": [
+    {
+      "name": "davinci3d",
+      "source": "./plugins/claude/davinci3d",
+      "description": "Davinci3D MCP server (Blender, mm, numeric checks, renders as jobs), a skill that tells Claude when and how to use it, and a hook that asks for a numeric check before 'done'",
+      "category": "design",
+      "keywords": ["blender", "3d", "cad", "mcp", "rendering"]
+    }
+  ]
+}

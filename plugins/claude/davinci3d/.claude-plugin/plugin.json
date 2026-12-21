@@ -1,0 +1,28 @@
+{
+  "name": "davinci3d",
+  "displayName": "Davinci3D",
+  "version": "0.1.0",
+  "description": "Build precise, parametric 3D designs in Blender: millimetres, numeric checks (bbox, genus, walls, interference), STL/GLB exports and background renders",
+  "author": {
+    "name": "lordamdal"
+  },
+  "license": "MIT",
+  "keywords": ["blender", "3d", "cad", "parametric", "mcp", "rendering"],
+  "userConfig": {
+    "server_dir": {
+      "type": "directory",
+      "title": "Davinci3D folder",
+      "description": "Your Davinci3D clone (the folder with server/ and addon/) or its server/ folder. Leave empty if you added the marketplace from that clone, or if DAVINCI3D_SERVER_DIR is set."
+    },
+    "projects_dir": {
+      "type": "directory",
+      "title": "Designs folder",
+      "description": "Where designs are saved (one subfolder per design). Leave empty for ./designs in the folder you start Claude Code in."
+    },
+    "blender_path": {
+      "type": "file",
+      "title": "Blender executable",
+      "description": "Blender 5.2 LTS binary. Leave empty for /Applications/Blender.app/Contents/MacOS/Blender or BLENDER_PATH."
+    }
+  }
+}

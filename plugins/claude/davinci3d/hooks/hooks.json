@@ -1,0 +1,17 @@
+{
+  "description": "Davinci3D: after a geometry change that returned ok:true with no expect block, remind Claude to verify with check before saying done",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "^mcp__(plugin_davinci3d_)?davinci3d__(batch|call_command)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v python3 >/dev/null 2>&1 || exit 0; exec python3 -I -S \"${CLAUDE_PLUGIN_ROOT}/hooks/verify_reminder.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

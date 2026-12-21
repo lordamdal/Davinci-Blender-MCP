@@ -1,0 +1,21 @@
+[project]
+name = "davinci3d"
+version = "0.1.0"
+description = "Davinci3D: an MCP server that builds precise, verified 3D designs in Blender for Claude Code and Codex"
+authors = [
+    { name = "lordamdal", email = "82829581+lordamdal@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "manifold3d>=4,<5",
+    "mcp>=1.30,<2",
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
+]
+
+[project.scripts]
+davinci3d = "davinci3d:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
