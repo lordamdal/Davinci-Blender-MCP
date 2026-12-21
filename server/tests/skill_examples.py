@@ -53,7 +53,9 @@ async def main():
         for m in re.finditer(r"```json\n(.*?)```", md.read_text(), re.S):
             blocks.append((md.parent.name, json.loads(m.group(1))))
     print(f"{len(blocks)} examples")
-    params = StdioServerParameters(command="uv", args=["run", "--project", str(HERE), "davinci3d"], env=dict(os.environ))
+    # headless unless DAVINCI3D_MODE says otherwise, so a run never takes over an open Blender window
+    params = StdioServerParameters(command="uv", args=["run", "--project", str(HERE), "davinci3d"],
+                                   env={"DAVINCI3D_MODE": "headless", **os.environ})
     failures = 0
     async with stdio_client(params) as (r, w), ClientSession(r, w) as s:
         await s.initialize()

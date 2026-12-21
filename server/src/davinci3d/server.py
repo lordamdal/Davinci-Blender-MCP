@@ -179,6 +179,9 @@ async def session(mode: str | None = None, project: str | None = None, new: bool
         return _j({"error": str(e)})
     proj = _set_project(project)
     kept = None
+    # the add-on learns the project file first: a fresh start in the user's window saves the empty design there, so
+    # the window stops pointing at the previous file (whose design a Ctrl+S would otherwise overwrite)
+    await _call("configure", {"allow_python": S.allow_python, "project_file": str(_blend())})
     if new:
         await _call("fresh")
     elif (project or S.reopen) and _blend().exists():
@@ -188,7 +191,7 @@ async def session(mode: str | None = None, project: str | None = None, new: bool
             ok, r = await _call("project.open", {"path": str(_blend()), "only_if_clean": True})
             kept = r.get("kept") if ok else None
     S.reopen = False
-    await _call("configure", {"allow_python": S.allow_python, "project_file": str(_blend())})
+    await _call("configure", {"allow_python": S.allow_python, "project_file": str(_blend())})  # project.open may reset it
     await _ensure_catalog()
     ok, insp = await _call("inspect", {"level": "summary"})
     out = {

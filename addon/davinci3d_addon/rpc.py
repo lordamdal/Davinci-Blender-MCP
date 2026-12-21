@@ -10,6 +10,7 @@ from __future__ import annotations
 import contextlib
 import io
 import os
+import shutil
 import tempfile
 import time
 import traceback
@@ -369,7 +370,34 @@ def fresh(**_):
         mark_done("new design")
         remember(ck)
         drop(ck)
+    if STATE.mode == "live":
+        moved = _window_to_project()
+        if moved:
+            r = {**r, "window_file": moved["saved"], **({"kept_old_project": moved["kept"]} if moved.get("kept") else {})}
     return r
+
+
+def _window_to_project():
+    """Live mode, after a fresh start: the window must not keep the previous file's name, or the user's Ctrl+S would
+    write the new design over that file. Save the empty design as the project file; an existing project file is first
+    copied to versions/ so starting it empty loses nothing."""
+    p = STATE.project_file
+    cur = bpy.data.filepath
+    if not p or (cur and os.path.realpath(cur) == os.path.realpath(p)):
+        return None
+    kept = None
+    if os.path.exists(p):
+        vdir = os.path.join(os.path.dirname(p), "versions")
+        os.makedirs(vdir, exist_ok=True)
+        stem = os.path.splitext(os.path.basename(p))[0]
+        n = 1
+        while os.path.exists(os.path.join(vdir, f"{stem}_before_new_{n:03d}.blend")):
+            n += 1
+        kept = os.path.join(vdir, f"{stem}_before_new_{n:03d}.blend")
+        shutil.copy2(p, kept)
+    out = project_save(p)
+    out["kept"] = kept
+    return out
 
 
 METHODS = {

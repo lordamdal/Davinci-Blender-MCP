@@ -3,6 +3,7 @@
 Run (with Blender open): DAVINCI3D_PROJECTS=/tmp/x uv run python tests/live_e2e.py
 """
 import asyncio
+import glob
 import base64
 import json
 import os
@@ -104,6 +105,16 @@ async def main():
         names = sorted(o["name"] for o in insp.get("objects", []) if o.get("role") == "solid")
         expect("warning" in d and names == ["Plate", "Unsaved"], "unsaved changes in the window are kept, with a warning",
                f"{names} {json.dumps(d)[:300]}")
+        await s.call_tool("session", {"mode": "live", "project": "live-demo"})
+        # a fresh design must not keep the previous file's name in the window, or Ctrl+S would overwrite that design;
+        # a project started empty keeps its old file in versions/
+        demo = os.path.join(str(out), "live-demo", "live-demo.blend")
+        before = os.path.getmtime(demo)
+        await s.call_tool("session", {"mode": "live", "project": "live-demo-b", "new": True})
+        d = json.loads(text_of(await s.call_tool("project", {"action": "open", "name": "live-demo-b.blend"})))
+        kept = sorted(glob.glob(os.path.join(str(out), "live-demo-b", "versions", "live-demo-b_before_new_*.blend")))
+        expect(d.get("already_open") is True and os.path.getmtime(demo) == before and kept,
+               "a new design in the window takes the new project's file name; the old file is untouched and kept", f"{d} {kept[-1:]}")
         await s.call_tool("session", {"mode": "live", "project": "live-demo"})
         # leave live for headless: the window keeps running, the agent works headless
         d = json.loads(text_of(await s.call_tool("session", {"mode": "headless", "new": True})))
