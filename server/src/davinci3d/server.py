@@ -79,7 +79,8 @@ def _inside_project(p: str | Path) -> Path:
     if not q.is_absolute():
         q = _set_project(None) / q
     q = q.resolve()
-    if not str(q).startswith(str(_set_project(None))):
+    root = _set_project(None).resolve()
+    if q != root and root not in q.parents:
         raise ValueError(f"paths must stay inside the project folder {S.project}")
     return q
 

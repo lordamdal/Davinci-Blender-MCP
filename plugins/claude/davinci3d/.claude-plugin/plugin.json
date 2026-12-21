@@ -6,8 +6,17 @@
   "author": {
     "name": "lordamdal"
   },
+  "homepage": "https://github.com/lordamdal/Davinci-Blender-MCP",
+  "repository": "https://github.com/lordamdal/Davinci-Blender-MCP",
   "license": "MIT",
-  "keywords": ["blender", "3d", "cad", "parametric", "mcp", "rendering"],
+  "keywords": [
+    "blender",
+    "3d",
+    "cad",
+    "parametric",
+    "mcp",
+    "rendering"
+  ],
   "userConfig": {
     "server_dir": {
       "type": "directory",

@@ -13,6 +13,11 @@ dependencies = [
     "pillow>=13.0.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/lordamdal/Davinci-Blender-MCP"
+Documentation = "https://github.com/lordamdal/Davinci-Blender-MCP/tree/master/docs"
+Issues = "https://github.com/lordamdal/Davinci-Blender-MCP/issues"
+
 [project.scripts]
 davinci3d = "davinci3d:main"
 

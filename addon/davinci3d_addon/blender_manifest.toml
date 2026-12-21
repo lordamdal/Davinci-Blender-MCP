@@ -6,7 +6,7 @@ name = "Davinci3D Bridge"
 tagline = "Precise, verified 3D design driven by AI agents over MCP"
 maintainer = "Davinci3D"
 type = "add-on"
-website = "https://github.com/"
+website = "https://github.com/lordamdal/Davinci-Blender-MCP"
 tags = ["Modeling", "Pipeline"]
 
 blender_version_min = "5.2.0"

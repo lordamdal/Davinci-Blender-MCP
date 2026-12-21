@@ -1,11 +1,13 @@
 # Installing Davinci3D in Claude Code and Codex
 
 Davinci3D is an MCP server. Every install route below runs the same command,
-`uv run --project <Davinci3D>/server davinci3d`, from your clone of this repository. In this file
+`uv run --project <Davinci3D>/server davinci3d`, from a clone of this repository. In this file
 `<Davinci3D>` means the path of that clone (the folder that holds `server/`, `addon/` and `plugins/`).
+The Claude Code plugin installed from GitHub needs no clone of your own: Claude Code's copy of
+the marketplace is the clone.
 
 ```
-.claude-plugin/marketplace.json        local Claude Code marketplace (one plugin: davinci3d)
+.claude-plugin/marketplace.json        Claude Code marketplace (one plugin: davinci3d)
 plugins/claude/davinci3d/              the Claude Code plugin
   .claude-plugin/plugin.json           manifest and three optional settings
   .mcp.json                            registers the davinci3d MCP server
@@ -57,22 +59,34 @@ The plugin gives you the MCP server, a skill and a hook:
   not trigger it. The hook needs `python3` on PATH and stays silent without one. It takes about
   30 ms.
 
-Install it in a Claude Code session:
+Install it from GitHub in a Claude Code session:
 
 ```
-/plugin marketplace add <Davinci3D>
+/plugin marketplace add lordamdal/Davinci-Blender-MCP
 /plugin install davinci3d@davinci3d
 /reload-plugins
 ```
 
-Or install it from a shell:
+Or from a shell:
 
 ```sh
-claude plugin marketplace add <Davinci3D>
+claude plugin marketplace add lordamdal/Davinci-Blender-MCP
 claude plugin install davinci3d@davinci3d
 ```
 
-Then run `/mcp` and check that `plugin:davinci3d:davinci3d` shows as connected.
+Then run `/mcp` and check that `plugin:davinci3d:davinci3d` shows as connected. Claude Code
+keeps its clone of the repository in `~/.claude/plugins/marketplaces/davinci3d`, and the plugin
+runs the server from there; the first start installs its Python packages into that clone. For
+live mode, install the add-on from the same clone:
+
+```sh
+uv run --project ~/.claude/plugins/marketplaces/davinci3d/server davinci3d install-addon
+```
+
+`/plugin marketplace update davinci3d` pulls a newer version.
+
+To work on Davinci3D itself, add the marketplace from your own clone instead
+(`/plugin marketplace add <Davinci3D>`).
 
 With a marketplace added from a local folder, as above, Claude Code loads the plugin in place from
 `<Davinci3D>/plugins/claude/davinci3d`. That means:
@@ -211,7 +225,7 @@ These options were considered:
 |---|---|
 | `uv run --project <clone>/server` (chosen) | Uses the clone's editable install and its one `.venv`, shared with route B. It picks up edits to `server/` and `addon/` at once, and finds the add-on next to the server. The cost is that you need a local clone. The launcher works out its path, or you set it once |
 | `uvx --from <clone>/server davinci3d` | Builds a non-editable wheel into uv's tool cache, so edits are ignored until `--reinstall`. The add-on is found relative to the source tree (`bridge.py`: `ROOT/addon/davinci3d_addon`), which an installed wheel does not have. Headless mode would then fail unless `DAVINCI3D_ADDON` is set |
-| `uvx --from git+https://...#subdirectory=server` | Needs no clone, so it is the best route once the repository is public. The add-on would first have to ship inside the wheel |
+| `uvx --from git+https://...#subdirectory=server` | Needs no clone. The add-on would first have to ship inside the wheel. For Claude Code, the GitHub marketplace already gives a no-clone install |
 | Copy the server into the plugin | Two copies of the code drift apart. A venv in the cache is rebuilt on every plugin version, and the add-on is still outside the plugin |
 
 ## Checking the packaging

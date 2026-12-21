@@ -256,7 +256,7 @@ def _check_profile(pts, what="profile"):
 
 @command("solid.extrude_profile", "Extrude profile",
          "A prism: a closed 2D polygon [[x,y],...] (mm, XY plane) extruded up by height from position z. "
-         "Use corner_radius to round every corner of a rectangle-like outline via feature.fillet afterwards.",
+         "To round its corners, run feature.fillet with edges \"vertical\" afterwards.",
          {"name": p_str("object name"), "points": {"type": "array", "items": {"type": "array"}, "description": "[[x, y], ...] mm, closed automatically"},
           "height": p_expr("extrusion height"), "position": p_vec("[x, y, z] offset mm", default=[0, 0, 0])},
          required=("name", "points", "height"), parametric=True, place="extrude prism polygon profile sketch outline bracket l-shape")
