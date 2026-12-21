@@ -1,0 +1,73 @@
+{
+  "manifest_version": "0.4",
+  "name": "davinci3d",
+  "display_name": "Davinci3D",
+  "version": "0.1.0",
+  "description": "Build precise, parametric 3D designs in Blender: millimetres, numeric checks, STL/GLB exports and renders",
+  "long_description": "Davinci3D builds the design in Blender, in millimetres, from named parameters, and checks the result with numbers, not pictures: bounding boxes, watertightness, genus, wall thickness and interference. You get a `.blend`, STL and GLB exports, preview images, Cycles renders and videos in a project folder.\n\nYou need [Blender 5.2 LTS](https://www.blender.org/download/lts/). By default the server runs Blender in the background (headless). To watch the design appear in your own Blender window, install the Davinci3D add-on: see [Live mode](https://github.com/lordamdal/davinci3d#live-mode-optional-watch-it-build-in-your-own-blender).\n\nTested on macOS on Apple Silicon. Linux and Windows paths are written but untested.",
+  "author": {
+    "name": "lordamdal",
+    "url": "https://github.com/lordamdal"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lordamdal/davinci3d"
+  },
+  "homepage": "https://github.com/lordamdal/davinci3d",
+  "documentation": "https://github.com/lordamdal/davinci3d/tree/master/docs",
+  "support": "https://github.com/lordamdal/davinci3d/issues",
+  "server": {
+    "type": "uv",
+    "entry_point": "server/src/davinci3d/__init__.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--directory", "${__dirname}", "--frozen", "davinci3d"],
+      "env": {
+        "BLENDER_PATH": "${user_config.blender_path}",
+        "DAVINCI3D_PROJECTS": "${user_config.projects_dir}",
+        "DAVINCI3D_ADDON": "${__dirname}/addon/davinci3d_addon"
+      }
+    }
+  },
+  "tools": [
+    {"name": "session", "description": "Connect to Blender (your open window or a headless one) and pick the project folder"},
+    {"name": "find_commands", "description": "Search the command catalog: curated mm commands and every Blender operator"},
+    {"name": "call_command", "description": "Run one catalog command after checking its parameters, with optional expected numbers"},
+    {"name": "batch", "description": "Run several commands as one all-or-nothing transaction with expect checks"},
+    {"name": "inspect_scene", "description": "List the objects, sizes, features, materials and parameters of the design"},
+    {"name": "measure", "description": "Measure solids in mm: bbox, volume, area, watertightness, shells, genus"},
+    {"name": "check", "description": "Pass/fail table of expected against measured values"},
+    {"name": "screenshot", "description": "A picture of the design from a temporary camera"},
+    {"name": "render_start", "description": "Start a still, turntable or animation render (EEVEE, Cycles) as a background job"},
+    {"name": "jobs", "description": "Status, wait, cancel or resume render jobs"},
+    {"name": "pending", "description": "Wait for a long modelling call that is still running"},
+    {"name": "project", "description": "Save, version and export the design (STL, OBJ, GLB, ...)"},
+    {"name": "skill_reference", "description": "How to work with Davinci3D: modeling, checking, look-and-render, Blender 5 traps"},
+    {"name": "docs", "description": "Reference for a command id or a search over every command's docs"},
+    {"name": "run_python", "description": "Escape hatch: run Python inside Blender (off unless DAVINCI3D_ALLOW_PYTHON=1)"}
+  ],
+  "keywords": ["blender", "3d", "cad", "parametric", "3d-printing", "rendering", "mcp"],
+  "license": "MIT AND GPL-3.0-or-later",
+  "compatibility": {
+    "platforms": ["darwin", "linux", "win32"],
+    "runtimes": {
+      "python": ">=3.13"
+    }
+  },
+  "user_config": {
+    "blender_path": {
+      "type": "string",
+      "title": "Blender executable",
+      "description": "Full path to the Blender 5.2 LTS program (on macOS: /Applications/Blender.app/Contents/MacOS/Blender). Leave empty for that default.",
+      "required": false,
+      "default": ""
+    },
+    "projects_dir": {
+      "type": "directory",
+      "title": "Designs folder",
+      "description": "Where designs are saved, one subfolder per design.",
+      "required": false,
+      "default": "~/Documents/Davinci3D"
+    }
+  }
+}

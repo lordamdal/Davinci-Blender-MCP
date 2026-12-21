@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lordamdal/davinci3d",
+  "title": "Davinci3D",
+  "description": "Build precise, parametric 3D designs in Blender, checked with numbers: mm, STL/GLB exports, renders",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/lordamdal/davinci3d",
+    "source": "github",
+    "id": "1506105204"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/lordamdal/davinci3d/releases/download/v0.1.0/davinci3d-mcp-0.1.0.mcpb",
+      "version": "0.1.0",
+      "fileSha256": "249ae6ccb61dc592063506fa26af6597f7cc0ef565a1653c3f49969d8710bfa1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -139,6 +139,14 @@ server's Python packages, which takes a few seconds. The plugin adds the MCP ser
 `/davinci3d:design` skill, and a hook that asks the agent for a numeric check before it says
 "done". Designs are saved to `./designs/<project>/` in the folder where you started Claude Code.
 
+### Claude Desktop: the bundle
+
+Download `davinci3d-mcp-<version>.mcpb` from the
+[latest release](https://github.com/lordamdal/davinci3d/releases/latest) and open it. Claude
+Desktop shows an install dialog with two optional settings: the Blender executable (leave it
+empty for the default path) and the designs folder (`~/Documents/Davinci3D` unless you pick
+another). The first start installs the server's Python packages, which takes a minute.
+
 ### Codex, or Claude Code without the plugin
 
 ```sh
@@ -254,7 +262,7 @@ DAVINCI3D_PROJECTS=/tmp/d3d uv run python tests/mcp_e2e.py --render       # ever
 DAVINCI3D_PROJECTS=/tmp/d3d uv run python tests/skill_examples.py         # every JSON example in the skills, plus regressions
 DAVINCI3D_PROJECTS=/tmp/d3d uv run python tests/command_coverage.py       # 64 cases: every curated command, checked with numbers
 DAVINCI3D_PROJECTS=/tmp/d3d uv run python tests/resilience.py             # Blender killed mid-session, undo, render cancel + resume
-DAVINCI3D_PROJECTS=/tmp/d3d uv run python tests/live_e2e.py               # needs Blender open with the add-on (20 checks)
+DAVINCI3D_PROJECTS=/tmp/d3d uv run python tests/live_e2e.py               # needs Blender open with the add-on (21 checks)
 uv run davinci3d bench --selftest                                         # the bench's scorers against good and bad references
 ```
 
