@@ -2,7 +2,7 @@
 
 We read the code, README and issues of each project below on **20 December 2026**. These projects
 change quickly. If something here is wrong or out of date, please
-[open an issue](https://github.com/lordamdal/Davinci-Blender-MCP/issues) and we will fix it.
+[open an issue](https://github.com/lordamdal/davinci3d/issues) and we will fix it.
 
 ## The short version
 

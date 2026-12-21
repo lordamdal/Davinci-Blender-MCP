@@ -11,3 +11,7 @@ bench-runs/
 Davinci3D-research-report.html
 reports/
 research_notes/
+
+# Local reports for the owner (not published)
+docs/outreach-report.html
+docs/private/

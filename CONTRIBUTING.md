@@ -13,8 +13,8 @@ Thanks for helping. Issues and pull requests are welcome. These would help most 
 You need Blender 5.2 LTS and [uv](https://docs.astral.sh/uv/).
 
 ```sh
-git clone https://github.com/lordamdal/Davinci-Blender-MCP.git Davinci3D
-cd Davinci3D/server
+git clone https://github.com/lordamdal/davinci3d.git
+cd davinci3d/server
 uv sync
 uv run davinci3d doctor            # Blender, Manifold, add-on sources, disk space
 uv run davinci3d install-addon     # optional: live mode in your own Blender

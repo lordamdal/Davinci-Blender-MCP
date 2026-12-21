@@ -14,9 +14,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/lordamdal/Davinci-Blender-MCP"
-Documentation = "https://github.com/lordamdal/Davinci-Blender-MCP/tree/master/docs"
-Issues = "https://github.com/lordamdal/Davinci-Blender-MCP/issues"
+Homepage = "https://github.com/lordamdal/davinci3d"
+Documentation = "https://github.com/lordamdal/davinci3d/tree/master/docs"
+Issues = "https://github.com/lordamdal/davinci3d/issues"
 
 [project.scripts]
 davinci3d = "davinci3d:main"

@@ -62,7 +62,7 @@ The plugin gives you the MCP server, a skill and a hook:
 Install it from GitHub in a Claude Code session:
 
 ```
-/plugin marketplace add lordamdal/Davinci-Blender-MCP
+/plugin marketplace add lordamdal/davinci3d
 /plugin install davinci3d@davinci3d
 /reload-plugins
 ```
@@ -70,7 +70,7 @@ Install it from GitHub in a Claude Code session:
 Or from a shell:
 
 ```sh
-claude plugin marketplace add lordamdal/Davinci-Blender-MCP
+claude plugin marketplace add lordamdal/davinci3d
 claude plugin install davinci3d@davinci3d
 ```
 

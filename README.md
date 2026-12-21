@@ -1,4 +1,4 @@
-# Davinci3D: a Blender MCP for precise, verified 3D design
+# Davinci3D: an MCP server for precise, verified 3D design in Blender
 
 [![Blender 5.2 LTS](https://img.shields.io/badge/Blender-5.2%20LTS-e87d0d?logo=blender&logoColor=white)](https://www.blender.org/download/lts/)
 [![MCP](https://img.shields.io/badge/MCP-server-6b4fbb)](https://modelcontextprotocol.io)
@@ -129,7 +129,7 @@ You need:
 In Claude Code:
 
 ```
-/plugin marketplace add lordamdal/Davinci-Blender-MCP
+/plugin marketplace add lordamdal/davinci3d
 /plugin install davinci3d@davinci3d
 /reload-plugins
 ```
@@ -142,8 +142,8 @@ server's Python packages, which takes a few seconds. The plugin adds the MCP ser
 ### Codex, or Claude Code without the plugin
 
 ```sh
-git clone https://github.com/lordamdal/Davinci-Blender-MCP.git Davinci3D
-cd Davinci3D/server && uv sync && uv run davinci3d doctor
+git clone https://github.com/lordamdal/davinci3d.git
+cd davinci3d/server && uv sync && uv run davinci3d doctor
 uv run davinci3d setup --client codex          # prints the ~/.codex/config.toml block (--write appends it)
 uv run davinci3d setup --dir ~/my-designs      # or: a .mcp.json for Claude Code in that folder
 ```

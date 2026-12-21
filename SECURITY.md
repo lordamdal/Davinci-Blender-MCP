@@ -3,7 +3,7 @@
 ## Reporting a problem
 
 Please report security problems privately, through
-[GitHub's private vulnerability reporting](https://github.com/lordamdal/Davinci-Blender-MCP/security/advisories/new),
+[GitHub's private vulnerability reporting](https://github.com/lordamdal/davinci3d/security/advisories/new),
 not in a public issue. Say what an attacker could do and how to reproduce it.
 
 ## What Davinci3D protects
