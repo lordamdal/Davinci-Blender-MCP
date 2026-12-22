@@ -16,7 +16,8 @@ GLB exports, preview images, Cycles renders and videos in a project folder you c
   <img src="docs/demo/fidget-spinner/spin.gif" width="640"
        alt="A coral fidget spinner with yellow, teal and violet weights and a steel bearing: flicked, spinning three turns and slowing to a stop">
   <br><sub>Designed, checked against 25 measurements, rendered and animated by an agent through Davinci3D.
-  <a href="#demo-a-multicolour-fidget-spinner">How it was made</a>.</sub>
+  <a href="#demo-a-multicolour-fidget-spinner">How it was made</a> ·
+  <a href="docs/demo/live-build/davinci3d-live-demo.mp4">Watch it being built live (72-second video)</a>.</sub>
 </p>
 
 ## Why it exists
@@ -80,6 +81,21 @@ agent makes; run it to rebuild everything below:
 ```sh
 uv run --project server python docs/demo/fidget-spinner/make_demo.py
 ```
+
+### Watch it build live
+
+<p align="center">
+  <a href="docs/demo/live-build/davinci3d-live-demo.mp4">
+    <img src="docs/demo/live-build/live-build.gif" width="720"
+         alt="Left: Claude Code's tool calls and their results. Right: the Blender window, where the spinner body, seats, bearing, weights and caps appear step by step. Then four tiles fill with the check results: 25/25 checks pass, largest deviation from the design 0.019 mm, thinnest wall 3.971 mm, 0 mm³ interference">
+  </a>
+  <br><sub>Claude Code builds the spinner in an open Blender window through Davinci3D, then proves it
+  with the 25 checks. Left: its real tool calls and results. Right: Blender, recorded from its own
+  window. Sped up here; <a href="docs/demo/live-build/davinci3d-live-demo.mp4">watch the full
+  72-second video</a> (1080p, with the waiting between calls cut).</sub>
+</p>
+
+### The design
 
 - **Body:** three R15 lobes on a 27 mm radius, joined by R12 concave arcs. It is 7 mm thick, with
   R1.2 rounded edges.
@@ -310,7 +326,7 @@ server/                       MCP server (MIT, Python 3.13, never imports bpy)
   tests/                      see Tests above
 addon/davinci3d_addon/        Blender add-on (GPL-3.0-or-later): commands, measurement, rendering, job runner
 plugins/                      Claude Code plugin + marketplace, Codex skill and AGENTS.md section
-docs/                         how it works, comparison, tool and command reference, the demo
+docs/                         how it works, comparison, tool and command reference, the demo and its live recording
 ```
 
 ## Contributing
