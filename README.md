@@ -6,6 +6,7 @@
 [![Codex](https://img.shields.io/badge/Codex-supported-111111)](plugins/README.md#codex)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-3776ab?logo=python&logoColor=white)](server/pyproject.toml)
 [![License: MIT + GPL-3.0](https://img.shields.io/badge/license-MIT%20server%20%2B%20GPL--3.0%20add--on-blue)](LICENSE)
+[![Glama MCP directory](https://img.shields.io/badge/Glama-MCP%20directory-2b6cb0)](https://glama.ai/mcp/servers/lordamdal/davinci3d)
 
 Chat with Claude Code or Codex. Davinci3D builds the design in Blender, in millimetres, from
 named parameters. It checks the result with numbers, not pictures. You get a `.blend`, STL and
